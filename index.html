@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Alpha — Port GTA VI para PC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #060913;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(0, 210, 255, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 136, 0, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at center, #0e172a 0%, #04060c 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(13, 20, 36, 0.85);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            border-radius: 24px;
+            padding: 40px 35px;
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.15), 0 20px 50px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            text-align: center;
+        }
+
+        /* Logótipo em SVG vetorial integrado (não precisa de ficheiro externo) */
+        .logo-container {
+            width: 210px;
+            height: 210px;
+            margin: 0 auto 20px;
+            filter: drop-shadow(0 0 18px rgba(0, 210, 255, 0.45));
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            background: linear-gradient(90deg, #00d2ff, #ffffff, #ff8800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: 18px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(255, 136, 0, 0.15);
+            color: #ffa033;
+            border: 1px solid #ff8800;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            box-shadow: 0 0 18px rgba(255, 136, 0, 0.25);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 136, 0, 0.25); }
+            50% { box-shadow: 0 0 25px rgba(255, 136, 0, 0.55); }
+        }
+
+        /* Barra de Progresso */
+        .progress-section {
+            background: rgba(6, 10, 20, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+        }
+
+        .progress-percentage {
+            font-size: 1.2rem;
+            color: #00d2ff;
+            text-shadow: 0 0 12px rgba(0, 210, 255, 0.7);
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 16px;
+            background: #04070f;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            overflow: hidden;
+            padding: 2px;
+        }
+
+        .progress-bar-fill {
+            width: 93%;
+            height: 100%;
+            background: linear-gradient(90deg, #0099ff, #00d2ff, #ff8800);
+            border-radius: 50px;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.6);
+        }
+
+        .progress-note {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        /* Secção de Detalhes sobre o Port GTA VI para PC */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+
+        .info-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .info-card h3 {
+            font-size: 0.9rem;
+            color: #00d2ff;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+
+        .info-card p {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+
+        .about-box {
+            background: rgba(15, 23, 42, 0.6);
+            border-left: 3px solid #ff8800;
+            border-radius: 0 14px 14px 0;
+            padding: 16px 18px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .about-box h3 {
+            font-size: 0.95rem;
+            color: #ff9d2e;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .about-box p {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.55;
+        }
+
+        /* Botão GitHub */
+        .btn-github {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 16px 25px;
+            background: linear-gradient(90deg, #0088ff, #00d2ff);
+            color: #04070f;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.05rem;
+            border-radius: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 0 22px rgba(0, 210, 255, 0.45);
+        }
+
+        .btn-github:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 32px rgba(0, 210, 255, 0.8);
+        }
+
+        .btn-github svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        footer {
+            margin-top: 22px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 540px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- LOGÓTIPO PROJECT ALPHA INTEGRADO EM SVG -->
+        <div class="logo-container">
+            <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00d2ff"/>
+                        <stop offset="55%" stop-color="#0099ff"/>
+                        <stop offset="100%" stop-color="#ff8800"/>
+                    </linearGradient>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00d2ff"/>
+                        <stop offset="70%" stop-color="#00d2ff"/>
+                        <stop offset="100%" stop-color="#ff8800"/>
+                    </linearGradient>
+                </defs>
+                <!-- Fundo circular -->
+                <circle cx="150" cy="150" r="140" fill="#070c18"/>
+                <!-- Anéis néon exteriores -->
+                <circle cx="150" cy="150" r="136" fill="none" stroke="url(#ringGrad)" stroke-width="5"/>
+                <circle cx="150" cy="150" r="127" fill="none" stroke="rgba(0, 210, 255, 0.35)" stroke-width="2" stroke-dasharray="18 8"/>
+                
+                <!-- Símbolo A + Lobo Geométrico Néon -->
+                <g fill="none" stroke="url(#neonGrad)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+                    <!-- Estrutura principal em A -->
+                    <polygon points="150,45 95,165 118,165 150,92 182,165 205,165"/>
+                    <!-- Barra transversal estilo garra -->
+                    <path d="M 102,142 Q 150,118 198,132"/>
+                    <!-- Perfil estilizado de lobo -->
+                    <polyline points="150,45 178,34 176,65 212,86 196,104 205,118 175,116"/>
+                    <!-- Olho do lobo -->
+                    <polygon points="175,76 188,80 178,86" fill="#ff8800" stroke="none"/>
+                </g>
+
+                <!-- Texto PROJECT ALPHA dentro do círculo -->
+                <text x="150" y="202" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="4">PROJECT</text>
+                <text x="150" y="236" text-anchor="middle" fill="url(#neonGrad)" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="3">ALPHA</text>
+            </svg>
+        </div>
+
+        <h1>Project Alpha</h1>
+        <div class="subtitle">Port não-oficial de GTA VI para PC</div>
+
+        <div class="status-badge">
+            🚀 Download em breve!!
+        </div>
+
+        <!-- BARRA DE PROGRESSO A 93% -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <span>Progresso do Port GTA VI (PC)</span>
+                <span class="progress-percentage">93%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill"></div>
+            </div>
+            <div class="progress-note">
+                Estado atual: Otimização de shaders, mapeamento de teclado/rato e estabilidade de FPS em fase final.
+            </div>
+        </div>
+
+        <!-- SOBRE O PROJETO -->
+        <div class="about-box">
+            <h3>Sobre o Port de GTA VI para PC</h3>
+            <p>
+                O <strong>Project Alpha</strong> é uma iniciativa dedicada a trazer a experiência do <strong>Grand Theft Auto VI</strong> para computadores Windows (<code>.exe</code>), com suporte nativo para DirectX 12, resoluções até 4K, taxas de fotogramas desbloqueadas e controlos totalmente adaptados a teclado e rato.
+            </p>
+        </div>
+
+        <!-- DETALHES TÉCNICOS -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>⚙️ Otimização PC</h3>
+                <p>Suporte para teclado/rato, comandos Xbox/PS5, DLSS/FSR e configurações gráficas personalizadas.</p>
+            </div>
+            <div class="info-card">
+                <h3>📦 Lançamento (.EXE)</h3>
+                <p>Faltam apenas 7% para concluir os testes finais de estabilidade antes de disponibilizar o instalador.</p>
+            </div>
+        </div>
+
+        <!-- LINK PARA O REPOSITÓRIO GITHUB -->
+        <a href="https://github.com/pisthyt/project-alpha-exe-gtaVI" target="_blank" rel="noopener noreferrer" class="btn-github">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+            Aceder ao Repositório no GitHub
+        </a>
+
+        <footer>
+            Project Alpha • GTA VI PC Port • Repositório Oficial: github.com/pisthyt/project-alpha-exe-gtaVI
+        </footer>
+    </div>
+
+</body>
+</html>
